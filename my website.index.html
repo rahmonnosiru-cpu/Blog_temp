@@ -1,0 +1,1098 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Raytech | Phone Repair & Graphic Design</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        :root {
+            --primary: #0ea5e9;
+            --accent: #f97316;
+            --dark: #0f172a;
+            --darker: #020617;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--darker);
+            color: #e2e8f0;
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, #0ea5e9 0%, #f97316 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .glass {
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        
+        .glass-card {
+            background: rgba(30, 41, 59, 0.4);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .glass-card:hover {
+            background: rgba(30, 41, 59, 0.6);
+            border-color: rgba(14, 165, 233, 0.3);
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px -10px rgba(14, 165, 233, 0.15);
+        }
+        
+        .service-tab {
+            transition: all 0.3s ease;
+        }
+        
+        .service-tab.active {
+            background: linear-gradient(135deg, rgba(14, 165, 233, 0.2), rgba(249, 115, 22, 0.1));
+            border-color: #0ea5e9;
+            color: #0ea5e9;
+        }
+        
+        .hero-grid {
+            background-image: 
+                linear-gradient(rgba(14, 165, 233, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(14, 165, 233, 0.03) 1px, transparent 1px);
+            background-size: 60px 60px;
+        }
+        
+        .blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.4;
+            animation: float 10s infinite ease-in-out;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(30px, -30px) scale(1.1); }
+            66% { transform: translate(-20px, 20px) scale(0.9); }
+        }
+        
+        .repair-icon { color: #0ea5e9; }
+        .design-icon { color: #f97316; }
+        
+        .marquee {
+            animation: marquee 30s linear infinite;
+        }
+        
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        
+        .nav-link {
+            position: relative;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #0ea5e9, #f97316);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #0ea5e9, #0284c7);
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px -10px rgba(14, 165, 233, 0.5);
+        }
+        
+        .btn-accent {
+            background: linear-gradient(135deg, #f97316, #ea580c);
+            transition: all 0.3s ease;
+        }
+        
+        .btn-accent:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px -10px rgba(249, 115, 22, 0.5);
+        }
+        
+        .phone-mockup {
+            transform: perspective(1000px) rotateY(-15deg) rotateX(5deg);
+            transition: transform 0.5s ease;
+        }
+        
+        .phone-mockup:hover {
+            transform: perspective(1000px) rotateY(0deg) rotateX(0deg);
+        }
+        
+        .counter {
+            font-variant-numeric: tabular-nums;
+        }
+        
+        .testimonial-card {
+            transition: all 0.4s ease;
+        }
+        
+        .testimonial-card:hover {
+            transform: scale(1.02);
+        }
+        
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: #0ea5e9;
+            box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.1);
+        }
+        
+        .scroll-indicator {
+            animation: bounce 2s infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+        
+        .split-section {
+            clip-path: polygon(0 0, 100% 0, 100% 85%, 0 100%);
+        }
+        
+        @media (max-width: 768px) {
+            .split-section {
+                clip-path: none;
+            }
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 glass border-b border-white/5 transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-sky-500 to-orange-500 flex items-center justify-center">
+                        <i data-lucide="zap" class="w-6 h-6 text-white"></i>
+                    </div>
+                    <span class="text-2xl font-bold tracking-tight text-white">Ray<span class="gradient-text">tech</span></span>
+                </div>
+                
+                <div class="hidden md:flex items-center gap-8">
+                    <a href="#services" class="nav-link text-sm font-medium text-slate-300 hover:text-white transition-colors">Services</a>
+                    <a href="#about" class="nav-link text-sm font-medium text-slate-300 hover:text-white transition-colors">About</a>
+                    <a href="#work" class="nav-link text-sm font-medium text-slate-300 hover:text-white transition-colors">Our Work</a>
+                    <a href="#testimonials" class="nav-link text-sm font-medium text-slate-300 hover:text-white transition-colors">Reviews</a>
+                    <a href="#contact" class="btn-primary px-6 py-2.5 rounded-full text-sm font-semibold text-white">Get Started</a>
+                </div>
+                
+                <button class="md:hidden text-white" onclick="toggleMobileMenu()">
+                    <i data-lucide="menu" class="w-6 h-6"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="hidden md:hidden glass border-t border-white/5">
+            <div class="px-4 py-6 space-y-4">
+                <a href="#services" class="block text-slate-300 hover:text-white py-2">Services</a>
+                <a href="#about" class="block text-slate-300 hover:text-white py-2">About</a>
+                <a href="#work" class="block text-slate-300 hover:text-white py-2">Our Work</a>
+                <a href="#testimonials" class="block text-slate-300 hover:text-white py-2">Reviews</a>
+                <a href="#contact" class="block btn-primary px-6 py-3 rounded-full text-center text-white font-semibold mt-4">Get Started</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative min-h-screen flex items-center justify-center overflow-hidden pt-20">
+        <!-- Animated Background -->
+        <div class="absolute inset-0 hero-grid opacity-30"></div>
+        <div class="blob w-96 h-96 bg-sky-500/30 top-20 -left-20"></div>
+        <div class="blob w-80 h-80 bg-orange-500/20 bottom-20 -right-20 animation-delay-2000"></div>
+        <div class="blob w-64 h-64 bg-purple-500/20 top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 animation-delay-4000"></div>
+        
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full glass border border-sky-500/20 mb-8 opacity-0" id="heroBadge">
+                <span class="w-2 h-2 rounded-full bg-sky-400 animate-pulse"></span>
+                <span class="text-sm font-medium text-sky-300">Two Services, One Destination</span>
+            </div>
+            
+            <h1 class="text-5xl md:text-7xl lg:text-8xl font-bold leading-tight mb-6 opacity-0" id="heroTitle">
+                We Fix <span class="gradient-text">Phones</span><br>
+                & Design <span class="text-orange-400">Brands</span>
+            </h1>
+            
+            <p class="text-lg md:text-xl text-slate-400 max-w-2xl mx-auto mb-10 opacity-0" id="heroSubtitle">
+                Premium device repair meets world-class graphic design. Raytech is your all-in-one tech and creative partner in Lagos.
+            </p>
+            
+            <div class="flex flex-col sm:flex-row gap-4 justify-center items-center opacity-0" id="heroCTA">
+                <a href="#contact" class="btn-primary px-8 py-4 rounded-full font-semibold text-white flex items-center gap-2">
+                    <i data-lucide="wrench" class="w-5 h-5"></i>
+                    Repair My Device
+                </a>
+                <a href="#contact" class="btn-accent px-8 py-4 rounded-full font-semibold text-white flex items-center gap-2">
+                    <i data-lucide="palette" class="w-5 h-5"></i>
+                    Design Project
+                </a>
+            </div>
+            
+            <!-- Stats -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 mt-20 max-w-3xl mx-auto opacity-0" id="heroStats">
+                <div class="text-center">
+                    <div class="text-3xl font-bold text-white counter" data-target="2500">0</div>
+                    <div class="text-sm text-slate-400 mt-1">Repairs Done</div>
+                </div>
+                <div class="text-center">
+                    <div class="text-3xl font-bold text-white counter" data-target="340">0</div>
+                    <div class="text-sm text-slate-400 mt-1">Design Projects</div>
+                </div>
+                <div class="text-center">
+                    <div class="text-3xl font-bold text-white counter" data-target="98">0</div>
+                    <div class="text-sm text-slate-400 mt-1">% Satisfaction</div>
+                </div>
+                <div class="text-center">
+                    <div class="text-3xl font-bold text-white counter" data-target="15">0</div>
+                    <div class="text-sm text-slate-400 mt-1">Min Repair Time</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 scroll-indicator opacity-0" id="scrollIndicator">
+            <i data-lucide="chevron-down" class="w-6 h-6 text-slate-500"></i>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-24 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold mb-4">What We <span class="gradient-text">Do Best</span></h2>
+                <p class="text-slate-400 max-w-2xl mx-auto">Choose your service path. Whether it's a cracked screen or a brand overhaul, we've got you covered.</p>
+            </div>
+            
+            <!-- Service Toggle -->
+            <div class="flex justify-center mb-12">
+                <div class="glass rounded-full p-1.5 flex gap-2">
+                    <button onclick="switchService('repair')" id="repairTab" class="service-tab active px-8 py-3 rounded-full font-semibold text-sm flex items-center gap-2">
+                        <i data-lucide="smartphone" class="w-4 h-4"></i>
+                        Phone Repair
+                    </button>
+                    <button onclick="switchService('design')" id="designTab" class="service-tab px-8 py-3 rounded-full font-semibold text-sm text-slate-400 flex items-center gap-2">
+                        <i data-lucide="pen-tool" class="w-4 h-4"></i>
+                        Graphic Design
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Phone Repair Content -->
+            <div id="repairContent" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="glass-card rounded-2xl p-8 group">
+                    <div class="w-14 h-14 rounded-xl bg-sky-500/10 flex items-center justify-center mb-6 group-hover:bg-sky-500/20 transition-colors">
+                        <i data-lucide="smartphone" class="w-7 h-7 repair-icon"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Screen Replacement</h3>
+                    <p class="text-slate-400 mb-4">Cracked or shattered screen? We use premium OLED and LCD replacements with same-day service.</p>
+                    <div class="flex items-center gap-2 text-sky-400 text-sm font-medium">
+                        <span>From ₦15,000</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </div>
+                </div>
+                
+                <div class="glass-card rounded-2xl p-8 group">
+                    <div class="w-14 h-14 rounded-xl bg-sky-500/10 flex items-center justify-center mb-6 group-hover:bg-sky-500/20 transition-colors">
+                        <i data-lucide="battery-charging" class="w-7 h-7 repair-icon"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Battery Replacement</h3>
+                    <p class="text-slate-400 mb-4">Restore your device's all-day battery life with high-capacity OEM-grade batteries.</p>
+                    <div class="flex items-center gap-2 text-sky-400 text-sm font-medium">
+                        <span>From ₦8,000</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </div>
+                </div>
+                
+                <div class="glass-card rounded-2xl p-8 group">
+                    <div class="w-14 h-14 rounded-xl bg-sky-500/10 flex items-center justify-center mb-6 group-hover:bg-sky-500/20 transition-colors">
+                        <i data-lucide="droplets" class="w-7 h-7 repair-icon"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Water Damage</h3>
+                    <p class="text-slate-400 mb-4">Dropped your phone in water? Our ultrasonic cleaning and micro-soldering saves devices others can't.</p>
+                    <div class="flex items-center gap-2 text-sky-400 text-sm font-medium">
+                        <span>From ₦12,000</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </div>
+                </div>
+                
+                <div class="glass-card rounded-2xl p-8 group">
+                    <div class="w-14 h-14 rounded-xl bg-sky-500/10 flex items-center justify-center mb-6 group-hover:bg-sky-500/20 transition-colors">
+                        <i data-lucide="camera" class="w-7 h-7 repair-icon"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Camera Repair</h3>
+                    <p class="text-slate-400 mb-4">Blurry photos or broken lenses? We replace front and rear cameras with precision calibration.</p>
+                    <div class="flex items-center gap-2 text-sky-400 text-sm font-medium">
+                        <span>From ₦10,000</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </div>
+                </div>
+                
+                <div class="glass-card rounded-2xl p-8 group">
+                    <div class="w-14 h-14 rounded-xl bg-sky-500/10 flex items-center justify-center mb-6 group-hover:bg-sky-500/20 transition-colors">
+                        <i data-lucide="usb" class="w-7 h-7 repair-icon"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Charging Port</h3>
+                    <p class="text-slate-400 mb-4">Loose or broken charging port? We micro-solder new ports for a perfect charge every time.</p>
+                    <div class="flex items-center gap-2 text-sky-400 text-sm font-medium">
+                        <span>From ₦7,500</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </div>
+                </div>
+                
+                <div class="glass-card rounded-2xl p-8 group">
+                    <div class="w-14 h-14 rounded-xl bg-sky-500/10 flex items-center justify-center mb-6 group-hover:bg-sky-500/20 transition-colors">
+                        <i data-lucide="hard-drive" class="w-7 h-7 repair-icon"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Data Recovery</h3>
+                    <p class="text-slate-400 mb-4">Lost precious photos or files? We recover data from damaged devices with advanced tools.</p>
+                    <div class="flex items-center gap-2 text-sky-400 text-sm font-medium">
+                        <span>From ₦18,000</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Graphic Design Content (Hidden by default) -->
+            <div id="designContent" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 hidden">
+                <div class="glass-card rounded-2xl p-8 group">
+                    <div class="w-14 h-14 rounded-xl bg-orange-500/10 flex items-center justify-center mb-6 group-hover:bg-orange-500/20 transition-colors">
+                        <i data-lucide="hexagon" class="w-7 h-7 design-icon"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Brand Identity</h3>
+                    <p class="text-slate-400 mb-4">Complete logo design, color palettes, typography systems, and brand guidelines that make you memorable.</p>
+                    <div class="flex items-center gap-2 text-orange-400 text-sm font-medium">
+                        <span>From ₦80,000</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </div>
+                </div>
+                
+                <div class="glass-card rounded-2xl p-8 group">
+                    <div class="w-14 h-14 rounded-xl bg-orange-500/10 flex items-center justify-center mb-6 group-hover:bg-orange-500/20 transition-colors">
+                        <i data-lucide="layout" class="w-7 h-7 design-icon"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">UI/UX Design</h3>
+                    <p class="text-slate-400 mb-4">User-centered interface design for apps and websites that convert visitors into customers.</p>
+                    <div class="flex items-center gap-2 text-orange-400 text-sm font-medium">
+                        <span>From ₦150,000</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </div>
+                </div>
+                
+                <div class="glass-card rounded-2xl p-8 group">
+                    <div class="w-14 h-14 rounded-xl bg-orange-500/10 flex items-center justify-center mb-6 group-hover:bg-orange-500/20 transition-colors">
+                        <i data-lucide="image" class="w-7 h-7 design-icon"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Social Media</h3>
+                    <p class="text-slate-400 mb-4">Scroll-stopping graphics, templates, and content calendars tailored to your brand voice.</p>
+                    <div class="flex items-center gap-2 text-orange-400 text-sm font-medium">
+                        <span>From ₦50,000/mo</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </div>
+                </div>
+                
+                <div class="glass-card rounded-2xl p-8 group">
+                    <div class="w-14 h-14 rounded-xl bg-orange-500/10 flex items-center justify-center mb-6 group-hover:bg-orange-500/20 transition-colors">
+                        <i data-lucide="printer" class="w-7 h-7 design-icon"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Print Design</h3>
+                    <p class="text-slate-400 mb-4">Business cards, flyers, brochures, and packaging design ready for professional printing.</p>
+                    <div class="flex items-center gap-2 text-orange-400 text-sm font-medium">
+                        <span>From ₦30,000</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </div>
+                </div>
+                
+                <div class="glass-card rounded-2xl p-8 group">
+                    <div class="w-14 h-14 rounded-xl bg-orange-500/10 flex items-center justify-center mb-6 group-hover:bg-orange-500/20 transition-colors">
+                        <i data-lucide="video" class="w-7 h-7 design-icon"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Motion Graphics</h3>
+                    <p class="text-slate-400 mb-4">Animated logos, explainer videos, and social media animations that bring your brand to life.</p>
+                    <div class="flex items-center gap-2 text-orange-400 text-sm font-medium">
+                        <span>From ₦100,000</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </div>
+                </div>
+                
+                <div class="glass-card rounded-2xl p-8 group">
+                    <div class="w-14 h-14 rounded-xl bg-orange-500/10 flex items-center justify-center mb-6 group-hover:bg-orange-500/20 transition-colors">
+                        <i data-lucide="shopping-bag" class="w-7 h-7 design-icon"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Packaging Design</h3>
+                    <p class="text-slate-400 mb-4">Stand out on shelves with custom packaging that tells your brand story from the outside in.</p>
+                    <div class="flex items-center gap-2 text-orange-400 text-sm font-medium">
+                        <span>From ₦60,000</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section id="about" class="py-24 relative overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-b from-sky-500/5 to-transparent"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <div>
+                    <h2 class="text-4xl md:text-5xl font-bold mb-6">Why Raytech is <br><span class="gradient-text">Different</span></h2>
+                    <p class="text-slate-400 text-lg mb-8">We don't just fix phones or make pretty graphics. We solve problems and build identities. Our dual expertise means we understand technology and aesthetics like no one else.</p>
+                    
+                    <div class="space-y-6">
+                        <div class="flex gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-sky-500/10 flex items-center justify-center flex-shrink-0">
+                                <i data-lucide="clock" class="w-6 h-6 text-sky-400"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-lg mb-1">Same-Day Service</h4>
+                                <p class="text-slate-400">Most repairs completed in under 30 minutes while you wait. Design projects delivered on schedule, every time.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-orange-500/10 flex items-center justify-center flex-shrink-0">
+                                <i data-lucide="shield-check" class="w-6 h-6 text-orange-400"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-lg mb-1">Lifetime Warranty</h4>
+                                <p class="text-slate-400">All repairs come with our comprehensive warranty. Design files delivered with full ownership rights.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-purple-500/10 flex items-center justify-center flex-shrink-0">
+                                <i data-lucide="users" class="w-6 h-6 text-purple-400"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-lg mb-1">Certified Experts</h4>
+                                <p class="text-slate-400">Our technicians are certified by Apple, Samsung, and Google. Our designers are award-winning creatives.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="relative">
+                    <div class="absolute inset-0 bg-gradient-to-r from-sky-500/20 to-orange-500/20 rounded-3xl blur-3xl"></div>
+                    <div class="relative glass rounded-3xl p-8 border border-white/10">
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="space-y-4">
+                                <div class="glass-card rounded-2xl p-6 text-center">
+                                    <i data-lucide="smartphone" class="w-8 h-8 text-sky-400 mx-auto mb-2"></i>
+                                    <div class="text-2xl font-bold">15min</div>
+                                    <div class="text-xs text-slate-400">Avg. Repair</div>
+                                </div>
+                                <div class="glass-card rounded-2xl p-6 text-center bg-orange-500/5">
+                                    <i data-lucide="palette" class="w-8 h-8 text-orange-400 mx-auto mb-2"></i>
+                                    <div class="text-2xl font-bold">24hr</div>
+                                    <div class="text-xs text-slate-400">Design Turnaround</div>
+                                </div>
+                            </div>
+                            <div class="space-y-4 mt-8">
+                                <div class="glass-card rounded-2xl p-6 text-center bg-purple-500/5">
+                                    <i data-lucide="star" class="w-8 h-8 text-purple-400 mx-auto mb-2"></i>
+                                    <div class="text-2xl font-bold">4.9</div>
+                                    <div class="text-xs text-slate-400">Google Rating</div>
+                                </div>
+                                <div class="glass-card rounded-2xl p-6 text-center">
+                                    <i data-lucide="zap" class="w-8 h-8 text-yellow-400 mx-auto mb-2"></i>
+                                    <div class="text-2xl font-bold">2.5k+</div>
+                                    <div class="text-xs text-slate-400">Happy Clients</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process Section -->
+    <section class="py-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold mb-4">How It <span class="gradient-text">Works</span></h2>
+                <p class="text-slate-400">Simple, transparent, and fast. From walk-in to wow.</p>
+            </div>
+            
+            <div class="grid md:grid-cols-4 gap-8">
+                <div class="relative">
+                    <div class="glass-card rounded-2xl p-8 text-center h-full">
+                        <div class="w-16 h-16 rounded-full bg-gradient-to-br from-sky-500 to-sky-600 flex items-center justify-center mx-auto mb-6 text-2xl font-bold text-white">1</div>
+                        <h3 class="text-xl font-bold mb-3">Book or Walk In</h3>
+                        <p class="text-slate-400">Schedule online or drop by. No appointment needed for most repairs.</p>
+                    </div>
+                    <div class="hidden md:block absolute top-1/2 -right-4 w-8 h-0.5 bg-gradient-to-r from-sky-500 to-orange-500"></div>
+                </div>
+                
+                <div class="relative">
+                    <div class="glass-card rounded-2xl p-8 text-center h-full">
+                        <div class="w-16 h-16 rounded-full bg-gradient-to-br from-sky-500 to-orange-400 flex items-center justify-center mx-auto mb-6 text-2xl font-bold text-white">2</div>
+                        <h3 class="text-xl font-bold mb-3">Diagnosis</h3>
+                        <p class="text-slate-400">Free diagnostic for repairs. Detailed creative brief for design projects.</p>
+                    </div>
+                    <div class="hidden md:block absolute top-1/2 -right-4 w-8 h-0.5 bg-gradient-to-r from-orange-400 to-orange-500"></div>
+                </div>
+                
+                <div class="relative">
+                    <div class="glass-card rounded-2xl p-8 text-center h-full">
+                        <div class="w-16 h-16 rounded-full bg-gradient-to-br from-orange-500 to-orange-600 flex items-center justify-center mx-auto mb-6 text-2xl font-bold text-white">3</div>
+                        <h3 class="text-xl font-bold mb-3">Repair/Design</h3>
+                        <p class="text-slate-400">Our experts get to work using premium parts and creative excellence.</p>
+                    </div>
+                    <div class="hidden md:block absolute top-1/2 -right-4 w-8 h-0.5 bg-gradient-to-r from-orange-500 to-sky-500"></div>
+                </div>
+                
+                <div class="relative">
+                    <div class="glass-card rounded-2xl p-8 text-center h-full">
+                        <div class="w-16 h-16 rounded-full bg-gradient-to-br from-sky-500 to-sky-400 flex items-center justify-center mx-auto mb-6 text-2xl font-bold text-white">4</div>
+                        <h3 class="text-xl font-bold mb-3">Delivered</h3>
+                        <p class="text-slate-400">Pick up your fixed device or receive your design files. Satisfaction guaranteed.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio/Work Section -->
+    <section id="work" class="py-24 relative overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-b from-transparent via-orange-500/5 to-transparent"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-12">
+                <div>
+                    <h2 class="text-4xl md:text-5xl font-bold mb-4">Featured <span class="gradient-text">Work</span></h2>
+                    <p class="text-slate-400 max-w-xl">A glimpse into our repair bench and design studio. Real results for real clients.</p>
+                </div>
+                <div class="flex gap-2 mt-4 md:mt-0">
+                    <button onclick="filterWork('all')" class="work-filter active px-4 py-2 rounded-full text-sm font-medium transition-all bg-sky-500/20 text-sky-400 border border-sky-500/30" data-filter="all">All</button>
+                    <button onclick="filterWork('repair')" class="work-filter px-4 py-2 rounded-full text-sm font-medium transition-all text-slate-400 border border-white/10 hover:border-sky-500/30" data-filter="repair">Repairs</button>
+                    <button onclick="filterWork('design')" class="work-filter px-4 py-2 rounded-full text-sm font-medium transition-all text-slate-400 border border-white/10 hover:border-orange-500/30" data-filter="design">Design</button>
+                </div>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6" id="workGrid">
+                <!-- Repair Works -->
+                <div class="work-item repair group relative overflow-hidden rounded-2xl aspect-[4/3] cursor-pointer">
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/50 to-transparent z-10"></div>
+                    <div class="absolute inset-0 bg-slate-800 flex items-center justify-center">
+                        <div class="text-center">
+                            <i data-lucide="smartphone" class="w-16 h-16 text-sky-500/30 mx-auto mb-2"></i>
+                            <span class="text-slate-600 font-medium">iPhone 14 Pro Screen</span>
+                        </div>
+                    </div>
+                    <div class="absolute bottom-0 left-0 right-0 p-6 z-20 transform translate-y-2 group-hover:translate-y-0 transition-transform">
+                        <span class="text-xs font-semibold text-sky-400 uppercase tracking-wider mb-2 block">Screen Replacement</span>
+                        <h3 class="text-xl font-bold text-white">iPhone 14 Pro Max</h3>
+                        <p class="text-slate-300 text-sm mt-1">Ceramic Shield replacement with True Tone calibration</p>
+                    </div>
+                </div>
+                
+                <div class="work-item repair group relative overflow-hidden rounded-2xl aspect-[4/3] cursor-pointer">
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/50 to-transparent z-10"></div>
+                    <div class="absolute inset-0 bg-slate-800 flex items-center justify-center">
+                        <div class="text-center">
+                            <i data-lucide="battery" class="w-16 h-16 text-sky-500/30 mx-auto mb-2"></i>
+                            <span class="text-slate-600 font-medium">Samsung Battery</span>
+                        </div>
+                    </div>
+                    <div class="absolute bottom-0 left-0 right-0 p-6 z-20 transform translate-y-2 group-hover:translate-y-0 transition-transform">
+                        <span class="text-xs font-semibold text-sky-400 uppercase tracking-wider mb-2 block">Battery Service</span>
+                        <h3 class="text-xl font-bold text-white">Galaxy S23 Ultra</h3>
+                        <p class="text-slate-300 text-sm mt-1">5000mAh replacement with water resistance seal</p>
+                    </div>
+                </div>
+                
+                <!-- Design Works -->
+                <div class="work-item design group relative overflow-hidden rounded-2xl aspect-[4/3] cursor-pointer">
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/50 to-transparent z-10"></div>
+                    <div class="absolute inset-0 bg-slate-800 flex items-center justify-center">
+                        <div class="text-center">
+                            <i data-lucide="hexagon" class="w-16 h-16 text-orange-500/30 mx-auto mb-2"></i>
+                            <span class="text-slate-600 font-medium">Brand Identity</span>
+                        </div>
+                    </div>
+                    <div class="absolute bottom-0 left-0 right-0 p-6 z-20 transform translate-y-2 group-hover:translate-y-0 transition-transform">
+                        <span class="text-xs font-semibold text-orange-400 uppercase tracking-wider mb-2 block">Logo Design</span>
+                        <h3 class="text-xl font-bold text-white">Nexus Coffee Co.</h3>
+                        <p class="text-slate-300 text-sm mt-1">Complete brand identity including packaging</p>
+                    </div>
+                </div>
+                
+                <div class="work-item design group relative overflow-hidden rounded-2xl aspect-[4/3] cursor-pointer">
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/50 to-transparent z-10"></div>
+                    <div class="absolute inset-0 bg-slate-800 flex items-center justify-center">
+                        <div class="text-center">
+                            <i data-lucide="layout" class="w-16 h-16 text-orange-500/30 mx-auto mb-2"></i>
+                            <span class="text-slate-600 font-medium">Web Design</span>
+                        </div>
+                    </div>
+                    <div class="absolute bottom-0 left-0 right-0 p-6 z-20 transform translate-y-2 group-hover:translate-y-0 transition-transform">
+                        <span class="text-xs font-semibold text-orange-400 uppercase tracking-wider mb-2 block">UI/UX Design</span>
+                        <h3 class="text-xl font-bold text-white">FitTrack App</h3>
+                        <p class="text-slate-300 text-sm mt-1">Mobile app interface with 200k+ downloads</p>
+                    </div>
+                </div>
+                
+                <div class="work-item design group relative overflow-hidden rounded-2xl aspect-[4/3] cursor-pointer">
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/50 to-transparent z-10"></div>
+                    <div class="absolute inset-0 bg-slate-800 flex items-center justify-center">
+                        <div class="text-center">
+                            <i data-lucide="shopping-bag" class="w-16 h-16 text-orange-500/30 mx-auto mb-2"></i>
+                            <span class="text-slate-600 font-medium">Packaging</span>
+                        </div>
+                    </div>
+                    <div class="absolute bottom-0 left-0 right-0 p-6 z-20 transform translate-y-2 group-hover:translate-y-0 transition-transform">
+                        <span class="text-xs font-semibold text-orange-400 uppercase tracking-wider mb-2 block">Packaging</span>
+                        <h3 class="text-xl font-bold text-white">Organic Skincare Line</h3>
+                        <p class="text-slate-300 text-sm mt-1">Sustainable packaging design for retail</p>
+                    </div>
+                </div>
+                
+                <div class="work-item repair group relative overflow-hidden rounded-2xl aspect-[4/3] cursor-pointer">
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/50 to-transparent z-10"></div>
+                    <div class="absolute inset-0 bg-slate-800 flex items-center justify-center">
+                        <div class="text-center">
+                            <i data-lucide="droplets" class="w-16 h-16 text-sky-500/30 mx-auto mb-2"></i>
+                            <span class="text-slate-600 font-medium">Water Damage</span>
+                        </div>
+                    </div>
+                    <div class="absolute bottom-0 left-0 right-0 p-6 z-20 transform translate-y-2 group-hover:translate-y-0 transition-transform">
+                        <span class="text-xs font-semibold text-sky-400 uppercase tracking-wider mb-2 block">Data Recovery</span>
+                        <h3 class="text-xl font-bold text-white">iPhone 12 Water Damage</h3>
+                        <p class="text-slate-300 text-sm mt-1">Full data recovery after pool incident</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section id="testimonials" class="py-24 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold mb-4">Client <span class="gradient-text">Stories</span></h2>
+                <p class="text-slate-400">Don't just take our word for it. Here's what our clients say.</p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="glass-card rounded-2xl p-8 testimonial-card">
+                    <div class="flex gap-1 mb-4">
+                        <i data-lucide="star" class="w-5 h-5 text-yellow-400 fill-yellow-400"></i>
+                        <i data-lucide="star" class="w-5 h-5 text-yellow-400 fill-yellow-400"></i>
+                        <i data-lucide="star" class="w-5 h-5 text-yellow-400 fill-yellow-400"></i>
+                        <i data-lucide="star" class="w-5 h-5 text-yellow-400 fill-yellow-400"></i>
+                        <i data-lucide="star" class="w-5 h-5 text-yellow-400 fill-yellow-400"></i>
+                    </div>
+                    <p class="text-slate-300 mb-6">"Dropped my iPhone and thought it was done for. Raytech fixed the screen in 20 minutes while I grabbed coffee. Absolutely amazing service!"</p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-full bg-gradient-to-br from-sky-400 to-sky-600 flex items-center justify-center text-white font-bold">JM</div>
+                        <div>
+                            <div class="font-bold">James Mitchell</div>
+                            <div class="text-sm text-slate-400">iPhone 15 Pro Repair</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="glass-card rounded-2xl p-8 testimonial-card">
+                    <div class="flex gap-1 mb-4">
+                        <i data-lucide="star" class="w-5 h-5 text-yellow-400 fill-yellow-400"></i>
+                        <i data-lucide="star" class="w-5 h-5 text-yellow-400 fill-yellow-400"></i>
+                        <i data-lucide="star" class="w-5 h-5 text-yellow-400 fill-yellow-400"></i>
+                        <i data-lucide="star" class="w-5 h-5 text-yellow-400 fill-yellow-400"></i>
+                        <i data-lucide="star" class="w-5 h-5 text-yellow-400 fill-yellow-400"></i>
+                    </div>
+                    <p class="text-slate-300 mb-6">"We needed a complete rebrand for our restaurant. The team at Raytech delivered a stunning identity that perfectly captures our vibe. Highly recommend!"</p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-full bg-gradient-to-br from-orange-400 to-orange-600 flex items-center justify-center text-white font-bold">SL</div>
+                        <div>
+                            <div class="font-bold">Sarah Liu</div>
+                            <div class="text-sm text-slate-400">Bistro 88 Branding</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="glass-card rounded-2xl p-8 testimonial-card">
+                    <div class="flex gap-1 mb-4">
+                        <i data-lucide="star" class="w-5 h-5 text-yellow-400 fill-yellow-400"></i>
+                        <i data-lucide="star" class="w-5 h-5 text-yellow-400 fill-yellow-400"></i>
+                        <i data-lucide="star" class="w-5 h-5 text-yellow-400 fill-yellow-400"></i>
+                        <i data-lucide="star" class="w-5 h-5 text-yellow-400 fill-yellow-400"></i>
+                        <i data-lucide="star" class="w-5 h-5 text-yellow-400 fill-yellow-400"></i>
+                    </div>
+                    <p class="text-slate-300 mb-6">"Had both my phone repaired and my startup's logo designed here. It's incredible to have both services under one roof. The quality is top-notch."</p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-full bg-gradient-to-br from-purple-400 to-purple-600 flex items-center justify-center text-white font-bold">AK</div>
+                        <div>
+                            <div class="font-bold">Alex Kim</div>
+                            <div class="text-sm text-slate-400">TechStart Founder</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-24 relative overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-t from-sky-500/10 to-transparent"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-2 gap-16">
+                <div>
+                    <h2 class="text-4xl md:text-5xl font-bold mb-6">Let's Start Your <br><span class="gradient-text">Project</span></h2>
+                    <p class="text-slate-400 text-lg mb-8">Whether you need a quick screen fix or a complete brand overhaul, we're here to help. Reach out and we'll get back to you within the hour.</p>
+                    
+                    <div class="space-y-6 mb-8">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-sky-500/10 flex items-center justify-center">
+                                <i data-lucide="map-pin" class="w-6 h-6 text-sky-400"></i>
+                            </div>
+                            <div>
+                                <div class="font-semibold">Visit Us</div>
+                                <div class="text-slate-400">13, Idi-Oro Street, Addo, Ajah, Lekki, Lagos</div>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-orange-500/10 flex items-center justify-center">
+                                <i data-lucide="phone" class="w-6 h-6 text-orange-400"></i>
+                            </div>
+                            <div>
+                                <div class="font-semibold">Call Us</div>
+                                <div class="text-slate-400">08088077987</div>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-purple-500/10 flex items-center justify-center">
+                                <i data-lucide="mail" class="w-6 h-6 text-purple-400"></i>
+                            </div>
+                            <div>
+                                <div class="font-semibold">Email Us</div>
+                                <div class="text-slate-400">hello@raytech.ng</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="glass rounded-2xl p-6 border border-white/10">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-3 h-3 rounded-full bg-green-400 animate-pulse"></div>
+                            <span class="font-semibold text-green-400">We're Open Now</span>
+                        </div>
+                        <div class="space-y-2 text-sm">
+                            <div class="flex justify-between">
+                                <span class="text-slate-400">Mon - Fri</span>
+                                <span class="font-medium">9:00 AM - 8:00 PM</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-slate-400">Saturday</span>
+                                <span class="font-medium">10:00 AM - 6:00 PM</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-slate-400">Sunday</span>
+                                <span class="font-medium">12:00 PM - 5:00 PM</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="glass rounded-2xl p-8 border border-white/10">
+                    <form onsubmit="handleSubmit(event)" class="space-y-6">
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-sm font-medium mb-2">First Name</label>
+                                <input type="text" class="w-full px-4 py-3 rounded-xl bg-slate-800/50 border border-white/10 text-white placeholder-slate-500 focus:border-sky-500 transition-colors" placeholder="John">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium mb-2">Last Name</label>
+                                <input type="text" class="w-full px-4 py-3 rounded-xl bg-slate-800/50 border border-white/10 text-white placeholder-slate-500 focus:border-sky-500 transition-colors" placeholder="Doe">
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium mb-2">Email</label>
+                            <input type="email" class="w-full px-4 py-3 rounded-xl bg-slate-800/50 border border-white/10 text-white placeholder-slate-500 focus:border-sky-500 transition-colors" placeholder="john@example.com">
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium mb-2">Service Type</label>
+                            <select class="w-full px-4 py-3 rounded-xl bg-slate-800/50 border border-white/10 text-white focus:border-sky-500 transition-colors">
+                                <option value="">Select a service...</option>
+                                <option value="screen">Screen Replacement</option>
+                                <option value="battery">Battery Replacement</option>
+                                <option value="water">Water Damage</option>
+                                <option value="brand">Brand Identity</option>
+                                <option value="web">Web/UI Design</option>
+                                <option value="social">Social Media Design</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium mb-2">Message</label>
+                            <textarea rows="4" class="w-full px-4 py-3 rounded-xl bg-slate-800/50 border border-white/10 text-white placeholder-slate-500 focus:border-sky-500 transition-colors resize-none" placeholder="Tell us about your project or device issue..."></textarea>
+                        </div>
+                        
+                        <button type="submit" class="w-full btn-primary py-4 rounded-xl font-semibold text-white flex items-center justify-center gap-2">
+                            <span>Send Message</span>
+                            <i data-lucide="send" class="w-5 h-5"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="border-t border-white/5 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-8 mb-12">
+                <div class="col-span-2">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-sky-500 to-orange-500 flex items-center justify-center">
+                            <i data-lucide="zap" class="w-6 h-6 text-white"></i>
+                        </div>
+                        <span class="text-2xl font-bold text-white">Ray<span class="gradient-text">tech</span></span>
+                    </div>
+                    <p class="text-slate-400 max-w-sm">Your premier destination for expert phone repair and professional graphic design. Two services, one commitment to excellence.</p>
+                </div>
+                
+                <div>
+                    <h4 class="font-bold mb-4">Services</h4>
+                    <ul class="space-y-2 text-slate-400">
+                        <li><a href="#" class="hover:text-sky-400 transition-colors">Phone Repair</a></li>
+                        <li><a href="#" class="hover:text-sky-400 transition-colors">Screen Replacement</a></li>
+                        <li><a href="#" class="hover:text-orange-400 transition-colors">Brand Identity</a></li>
+                        <li><a href="#" class="hover:text-orange-400 transition-colors">Web Design</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-bold mb-4">Company</h4>
+                    <ul class="space-y-2 text-slate-400">
+                        <li><a href="#about" class="hover:text-white transition-colors">About Us</a></li>
+                        <li><a href="#work" class="hover:text-white transition-colors">Our Work</a></li>
+                        <li><a href="#testimonials" class="hover:text-white transition-colors">Reviews</a></li>
+                        <li><a href="#contact" class="hover:text-white transition-colors">Contact</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-white/5 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+                <div class="text-slate-500 text-sm">© 2026 Raytech. All rights reserved.</div>
+                <div class="flex gap-4">
+                    <a href="#" class="w-10 h-10 rounded-full glass flex items-center justify-center text-slate-400 hover:text-white hover:border-sky-500/30 transition-all">
+                        <i data-lucide="instagram" class="w-5 h-5"></i>
+                    </a>
+                    <a href="#" class="w-10 h-10 rounded-full glass flex items-center justify-center text-slate-400 hover:text-white hover:border-sky-500/30 transition-all">
+                        <i data-lucide="twitter" class="w-5 h-5"></i>
+                    </a>
+                    <a href="#" class="w-10 h-10 rounded-full glass flex items-center justify-center text-slate-400 hover:text-white hover:border-sky-500/30 transition-all">
+                        <i data-lucide="facebook" class="w-5 h-5"></i>
+                    </a>
+                    <a href="#" class="w-10 h-10 rounded-full glass flex items-center justify-center text-slate-400 hover:text-white hover:border-sky-500/30 transition-all">
+                        <i data-lucide="linkedin" class="w-5 h-5"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-8 right-8 transform translate-y-24 opacity-0 transition-all duration-500 z-50">
+        <div class="glass border border-green-500/30 rounded-xl px-6 py-4 flex items-center gap-3 shadow-2xl">
+            <div class="w-8 h-8 rounded-full bg-green-500/20 flex items-center justify-center">
+                <i data-lucide="check" class="w-5 h-5 text-green-400"></i>
+            </div>
+            <div>
+                <div class="font-semibold text-white">Message Sent!</div>
+                <div class="text-sm text-slate-400">We'll get back to you shortly.</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+        
+        // GSAP Animations
+        gsap.registerPlugin(ScrollTrigger);
+        
+        // Hero entrance animations
+        const heroTl = gsap.timeline();
+        heroTl.to("#heroBadge", { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" })
+              .to("#heroTitle", { opacity: 1, y: 0, duration: 0.8, ease: "power3.out" }, "-=0.3")
+              .to("#heroSubtitle", { opacity: 1, y: 0, duration: 0.8, ease: "power3.out" }, "-=0.5")
+              .to("#heroCTA", { opacity: 1, y: 0, duration: 0.8, ease: "power3.out" }, "-=0.5")
+              .to("#heroStats", { opacity: 1, y: 0, duration: 0.8, ease: "power3.out" }, "-=0.4")
+              .to("#scrollIndicator", { opacity: 1, duration: 0.6 }, "-=0.3");
+        
+        // Counter animation
+        const counters = document.querySelectorAll('.counter');
+        counters.forEach(counter => {
+            const target = parseInt(counter.getAttribute('data-target'));
+            gsap.to(counter, {
+                innerHTML: target,
+                duration: 2,
+                snap: { innerHTML: 1 },
+                scrollTrigger: {
+                    trigger: counter,
+                    start: "top 80%",
+                    once: true
+                }
+            });
+        });
+        
+        // Scroll animations for sections
+        gsap.utils.toArray('section').forEach(section => {
+            gsap.from(section.querySelectorAll('h2, p, .glass-card'), {
+                y: 30,
+                opacity: 0,
+                duration: 0.8,
+                stagger: 0.1,
+                ease: "power3.out",
+                scrollTrigger: {
+                    trigger: section,
+                    start: "top 75%",
+                    once: true
+                }
+            });
+        });
+        
+        // Navbar scroll effect
+        let lastScroll = 0;
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            const currentScroll = window.pageYOffset;
+            
+            if (currentScroll > 100) {
+                navbar.classList.add('shadow-lg');
+                navbar.style.background = 'rgba(2, 6, 23, 0.9)';
+            } else {
+                navbar.classList.remove('shadow-lg');
+                navbar.style.background = 'rgba(15, 23, 42, 0.6)';
+            }
+            
+            lastScroll = currentScroll;
+        });
+        
+        // Service tab switching
+        function switchService(service) {
+            const repairTab = document.getElementById('repairTab');
+            const designTab = document.getElementById('designTab');
+            const repairContent = document.getElementById('repairContent');
+            const designContent = document.getElementById('designContent');
+            
+            if (service === 'repair') {
+                repairTab.classList.add('active');
+                designTab.classList.remove('active');
+                repairContent.classList.remove('hidden');
+                designContent.classList.add('hidden');
+                
+                gsap.fromTo(repairContent.children, 
+                    { y: 20, opacity: 0 },
+                    { y: 0, opacity: 1, duration: 0.5, stagger: 0.1, ease: "power3.out" }
+                );
+            } else {
+                designTab.classList.add('active');
+                repairTab.classList.remove('active');
+                designContent.classList.remove('hidden');
+                repairContent.classList.add('hidden');
+                
+                gsap.fromTo(designContent.children, 
+                    { y: 20, opacity: 0 },
+                    { y: 0, opacity: 1, duration: 0.5, stagger: 0.1, ease: "power3.out" }
+                );
+            }
+        }
+        
+        // Work filter
+        function filterWork(category) {
+            const items = document.querySelectorAll('.work-item');
+            const buttons = document.querySelectorAll('.work-filter');
+            
+            buttons.forEach(btn => {
+                if (btn.dataset.filter === category) {
+                    btn.classList.add('bg-sky-500/20', 'text-sky-400', 'border-sky-500/30');
+                    btn.classList.remove('text-slate-400', 'border-white/10');
+                } else {
+                    btn.classList.remove('bg-sky-500/20', 'text-sky-400', 'border-sky-500/30');
+                    btn.classList.add('text-slate-400', 'border-white/10');
+                }
+            });
+            
+            items.forEach(item => {
+                if (category === 'all' || item.classList.contains(category)) {
+                    gsap.to(item, { opacity: 1, scale: 1, duration: 0.4, display: 'block' });
+                } else {
+                    gsap.to(item, { opacity: 0, scale: 0.9, duration: 0.4, display: 'none' });
+                }
+            });
+        }
+        
+        // Mobile menu toggle
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('hidden');
+        }
+        
+        // Form submission
+        function handleSubmit(e) {
+            e.preventDefault();
+            const toast = document.getElementById('toast');
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            
+            setTimeout(() => {
+                toast.classList.add('translate-y-24', 'opacity-0');
+            }, 3000);
+            
+            e.target.reset();
+        }
+        
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    // Close mobile menu if open
+                    document.getElementById('mobileMenu').classList.add('hidden');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
